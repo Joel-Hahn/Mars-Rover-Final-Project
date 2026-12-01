@@ -39,3 +39,19 @@ Data rules
 
 * The full DTM zip goes in `data/raw/` and is gitignored.
 * Only small cropped test tiles get committed (`data/tiles/`).
+
+---
+
+## Notes: how the final code differs from this prompt
+
+This is the prompt used with Claude Code to build terrain.py. The team's final
+code changed a few things after it was written:
+
+* **No trade-off route.** The final code has only the fastest and the
+  lowest-energy routes (plus NASA's actual route); there is no w = 0.5 route.
+* **Slope limit is 15 deg, not 25 deg.** traversability.py blocks any square or
+  step at 15 deg or more (`RoverConfig.max_tile_slope_deg = 15.0`).
+* **The DTM lives in `data/dtm/`, not `data/raw/`.** fetch.py and the UI look for
+  `data/dtm/JEZ_hirise_soc_006_DTM_1m.tif`; both folders are gitignored.
+* **The route module is `optimization.py`, not `optimize.py`.** Slope and cost
+  rules live in `traversability.py`.
